@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Кариша! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Объёмный и «живой» фон: мягкие размытые световые сферы (Glow Effects) + градиент */
+            background: #f7d6e0;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(255, 105, 180, 0.45) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(186, 85, 211, 0.4) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(255, 182, 193, 0.6) 0px, transparent 50%),
+                radial-gradient(at 80% 80%, rgba(255, 64, 129, 0.35) 0px, transparent 50%),
+                radial-gradient(at 20% 90%, rgba(216, 27, 96, 0.3) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #4a4a4a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Карточка с объёмным эффектом (Glassmorphism + 3D тени) */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 40px rgba(216, 27, 96, 0.15),
+                0 2px 6px rgba(0, 0, 0, 0.05),
+                inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .card.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .page-number {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #ab47bc;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            white-space: pre-line;
+            width: 100%;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Объёмная кнопка для открывания фото */
+        .btn-photo {
+            width: 100%;
+            padding: 13px 20px;
+            background: linear-gradient(135deg, #ff4081 0%, #ff80ab 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 
+                0 6px 15px rgba(255, 64, 129, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .btn-photo:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(255, 64, 129, 0.3);
+        }
+
+        /* Контейнер для фото */
+        .photo-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, margin-top 0.3s ease;
+            border-radius: 18px;
+            width: 100%;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .photo-container.open {
+            max-height: 450px;
+            margin-top: 10px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Навигационные кнопки */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 15px;
+            gap: 12px;
+        }
+
+        .btn-nav {
+            flex: 1;
+            padding: 12px 15px;
+            background: #ffffff;
+            color: #555;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+        }
+
+        .btn-nav.next {
+            background: linear-gradient(135deg, #ab47bc 0%, #ce93d8 100%);
+            color: white;
+            border: none;
+            box-shadow: 
+                0 6px 15px rgba(171, 71, 188, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-nav:active {
+            transform: scale(0.97);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Особый заголовок для финала */
+        .love-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #d81b60, #ff4081);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.06); }
+        }
+
+        /* Анимация летающих сердечек */
+        .heart-particle {
+            position: fixed;
+            bottom: -20px;
+            font-size: 24px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 4s linear forwards;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.15));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-50vh) rotate(180deg) scale(1.2);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+
+        <!-- СТРАНИЦА 1 -->
+        <div class="card active" id="page-1">
+            <div class="page-number">Страница 1 из 5</div>
+            <div class="card-text">
+                Этот сайт предназначен чтоб показать как я хочу стараться ради того чтоб поздравить тебя маленькую принцессу!👑❤️
+
+                Тапай снизу и листай страницы зайка!✨
+            </div>
+            <button class="btn-photo" onclick="togglePhoto('photo1')">Тапни сюда! ✨</button>
+            <div class="photo-container" id="photo1">
+                <img src="photo1.jpg" alt="Фото 1">
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-nav" disabled>Назад</button>
+                <button class="btn-nav next" onclick="nextPage(2)">Следующая страница ➔</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 2 -->
+        <div class="card" id="page-2">
+            <div class="page-number">Страница 2 из 5</div>
+            <div class="card-text">
+                В моем сердце и в моей душе есть лишь твой облик, лишь твои глаза и милая улыбка, твоя душа и твое поведение.
+                Ходи так же ярко любой звезды и так же яснее как луна в полнолунии ✨
+            </div>
+            <button class="btn-photo" onclick="togglePhoto('photo2')">Тапни сюда! ✨</button>
+            <div class="photo-container" id="photo2">
+                <img src="photo2.jpg" alt="Фото 2">
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="prevPage(1)">Назад</button>
+                <button class="btn-nav next" onclick="nextPage(3)">Следующая страница ➔</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 3 -->
+        <div class="card" id="page-3">
+            <div class="page-number">Страница 3 из 5</div>
+            <div class="card-text">
+                В моей жизни ты всегда ассоциируешься лишь с котиком, потому что ты такая же мягкая и нежная девочка как и котеночек, мне всегда хотелось называть тебя мило и ласково прям как котенока, поэтому с моего рта выходило по типу "куся, муся" 🐾
+            </div>
+            <button class="btn-photo" onclick="togglePhoto('photo3')">Тапни сюда! ✨</button>
+            <div class="photo-container" id="photo3">
+                <img src="photo3.jpg" alt="Фото 3">
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="prevPage(2)">Назад</button>
+                <button class="btn-nav next" onclick="nextPage(4)">Следующая страница ➔</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 4 -->
+        <div class="card" id="page-4">
+            <div class="page-number">Страница 4 из 5</div>
+            <div class="card-text">
+                Сколько бы километров между нами не было, наша любовь будет вечной и бесконечной, наша искра и огниво будет видна хоть с космоса, наше общение, отношение и любовь никто не испортит и никто не перевернет 🚀❤️
+            </div>
+            <button class="btn-photo" onclick="togglePhoto('photo4')">Тапни сюда! ✨</button>
+            <div class="photo-container" id="photo4">
+                <img src="photo4.jpg" alt="Фото 4">
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="prevPage(3)">Назад</button>
+                <button class="btn-nav next" onclick="nextPage(5)">Главное поздравление 🎉</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 5 (ПОЗДРАВЛЕНИЕ С АНИМАЦИЕЙ) -->
+        <div class="card" id="page-5" style="border: 2px solid rgba(255, 64, 129, 0.5);">
+            <div class="love-title">Aleka ❤️ Karisha</div>
+            <div class="page-number" style="color: #d81b60;">Страница 5 • Финал</div>
+            <div class="card-text">
+                Кариша, моя нежная, хорошая милая и ласковая девочка, с днем рождения тебя! 🎉
+
+                Я тебе желаю всего наилучшего, всего хорошего и отличного, чтоб между нами было все хорошо, чтоб в твоей семье все было отлично, чтоб володька муиза и кузя были с тобой вечны.
+
+                Я надеюсь, что этот год для тебя будет незабываемым с моим присутствием. Да, может, когда было тебе 14, мы и ссорились, и наезжали, и злились, но, как видишь, ссора приходит и уходит, лишь наш разговор все спасает!
+
+                Но и не стоит забывать того, что эти ссоры не закончатся, будут недопонимания, будут ссоры, споры, но важно знать одно — что мы друг другу не чужие люди, а целое родное, большое и важное!
+
+                С днем рождения, милая моя❤️
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="prevPage(4)">Назад</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let heartInterval;
+
+        function togglePhoto(id) {
+            const container = document.getElementById(id);
+            container.classList.toggle('open');
+        }
+
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.getElementById('page-' + pageNumber).classList.add('active');
+            window.scrollTo(0, 0);
+
+            if (pageNumber === 5) {
+                startHearts();
+            } else {
+                stopHearts();
+            }
+        }
+
+        function prevPage(pageNumber) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.getElementById('page-' + pageNumber).classList.add('active');
+            window.scrollTo(0, 0);
+            stopHearts();
+        }
+
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            
+            const heartsArray = ['❤️', '💖', '💕', '💗', '💓', '✨'];
+            heart.innerHTML = heartsArray[Math.floor(Math.random() * heartsArray.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 18) + 'px';
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        function startHearts() {
+            stopHearts();
+            for(let i = 0; i < 15; i++) {
+                setTimeout(createHeart, i * 150);
+            }
+            heartInterval = setInterval(createHeart, 300);
+        }
+
+        function stopHearts() {
+            clearInterval(heartInterval);
+            document.getElementById('hearts-container').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
